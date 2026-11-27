@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+html, body, #root {
+  height: 100%;
+  height: 100dvh; /* Dynamic viewport height — fixes iOS Safari toolbar overlap */
+  overflow: hidden;
+}
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+@theme {
+  --font-great-vibes: 'Great Vibes', cursive;
+  --font-cormorant:   'Cormorant Garamond', serif;
+  --font-libre:       'Libre Baskerville', serif;
+
+  /* Bird */
+  --animate-bird-fly-right: bird-fly-right 10s linear forwards;
+
+  /* Bottom in/out */
+  --animate-bottom-in:  bottom-in 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-bottom-out: bottom-out 1s ease forwards;
+
+  /* Text (run once) */
+  --animate-text-l1-once: text-drop 1.2s ease forwards;
+  --animate-text-l2-once: text-drop 1.2s ease 0.4s forwards;
+  --animate-text-l3-once: text-drop 1.2s ease 0.8s forwards;
+}
+
+/* Bird */
+@keyframes bird-fly-right {
+  0%   { transform: translateX(-120vw) rotate(-16deg); opacity: 0; }
+  10%  { opacity: 1; }
+  50%  { transform: translateX(0) rotate(-16deg); opacity: 1; }
+  100% { transform: translateX(120vw) rotate(-16deg); opacity: 0; }
+}
+
+/* Bottom enter */
+@keyframes bottom-in {
+  from { transform: translateY(110%); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+
+/* Bottom exit */
+@keyframes bottom-out {
+  from { transform: translateY(0); opacity: 1; }
+  to   { transform: translateY(110%); opacity: 0; }
+}
+
+/* Text */
+@keyframes text-drop {
+  0%   { transform: translateY(-28px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}

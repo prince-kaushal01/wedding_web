@@ -13,6 +13,7 @@ import Page7 from './pages/Page7'
 import Page8 from './pages/Page8'
 import Page9 from './pages/Page9'
 import Page10 from './pages/Page10'
+import Watermark from './components/Watermark'
 
 const App = () => {
   const lenisRef = useLenis()
@@ -80,6 +81,9 @@ const App = () => {
       {/* Envelope sits on top as a fixed overlay until opened, then       */}
       {/* unmounts (already faded to opacity 0) to reveal Page1 beneath.   */}
       {envelopeOpen && <Envelope onOpen={handleEnvelopeOpened} />}
+      {/* ── Watermark overlay — fixed on top of every page so screen       */}
+      {/* recordings always include the "pryaxis" branding.                 */}
+      <Watermark />
       {/* preload="none" — the song is a large file (~5.5MB, bigger than    */}
       {/* every page image combined); "auto" would make the browser start   */}
       {/* downloading all of it immediately on page load, competing for     */}
